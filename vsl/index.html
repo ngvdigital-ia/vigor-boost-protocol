@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; https://*.utmify.com.br; font-src &#x27;self&#x27;; connect-src https://*.utmify.com.br https://api.ipify.org https://api6.ipify.org; script-src &#x27;sha256-ZSq5bkUv5pUeUsBfeNDpQN0DGy9sMDnJWHcDH0SSWcs=&#x27; https://cdn.utmify.com.br; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; https://*.utmify.com.br; font-src &#x27;self&#x27;; connect-src https://*.utmify.com.br https://api.ipify.org https://api6.ipify.org; script-src &#x27;sha256-ZSq5bkUv5pUeUsBfeNDpQN0DGy9sMDnJWHcDH0SSWcs=&#x27; &#x27;sha256-KdMq50wFoop7VG1AzH7Uaij6sC/Vma9fyUu5I8Anluw=&#x27; https://cdn.utmify.com.br; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The 30-Second Horse Soda Trick</title>
@@ -324,10 +324,10 @@ footer strong{color:#E6D3C6}
         <p class="lead">If you&#x27;re over 40 and tired of weak erections, pay attention. This presentation explores the <strong>Horse Soda Trick</strong>, a simple baking soda mixture promoted for male performance. See what the method involves, why people are discussing it, and what you should know before trying it.</p>
 
         <div class="hero-cta">
-          <span class="btn js-cta" style=";visibility:hidden!important;pointer-events:none!important" aria-hidden="true" inert="">
+          <a class="btn js-cta" href="/vsl-2/" id="cta-hero">
             <span>I want to discover the Horse Soda Trick now</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </span>
+          </a>
           <p class="btn-note">Opens the video presentation</p>
         </div>
       </div>
@@ -371,10 +371,10 @@ footer strong{color:#E6D3C6}
       </div>
 
       <div class="qual-cta" style="max-width:520px">
-        <span class="btn js-cta" style=";visibility:hidden!important;pointer-events:none!important" aria-hidden="true" inert="">
+        <a class="btn js-cta" href="/vsl-2/" id="cta-qual">
           <span>I want to see the method today</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-        </span>
+        </a>
         <p class="btn-note">Opens the video presentation</p>
       </div>
 
@@ -391,13 +391,42 @@ footer strong{color:#E6D3C6}
 
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <span class="btn js-cta" style=";visibility:hidden!important;pointer-events:none!important" aria-hidden="true" inert="">
+  <a class="btn js-cta" href="/vsl-2/" tabindex="-1">
     <span>Watch the presentation</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-  </span>
+  </a>
 </div>
 
 
 
 
+<script>
+(function(){
+  // 1) Carry every query param (utm_*, fbclid, etc.) and hash to the VSL page.
+  document.querySelectorAll(".js-cta").forEach(function(a){
+    a.setAttribute("href", "/vsl-2/" + location.search + location.hash);
+  });
+
+  // 2) Sticky CTA: show only while hero + final CTAs are out of view.
+  var sticky = document.getElementById("sticky");
+  var targets = [document.getElementById("cta-hero"), document.getElementById("cta-qual")];
+  var visible = {};
+  function update(){
+    var anyVisible = Object.keys(visible).some(function(k){return visible[k]});
+    var scrolled = window.scrollY > 200;
+    var on = scrolled && !anyVisible;
+    sticky.classList.toggle("show", on);
+    sticky.setAttribute("aria-hidden", on ? "false" : "true");
+    sticky.querySelector("a").tabIndex = on ? 0 : -1;
+  }
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting; });
+      update();
+    }, {threshold:.2});
+    targets.forEach(function(t){ if(t) io.observe(t); });
+    window.addEventListener("scroll", update, {passive:true});
+  }
+})();
+</script>
 </body></html>
